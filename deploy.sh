@@ -1,5 +1,5 @@
 #!/bin/bash
-# Commit and push changes to GitHub. GitHub Actions builds and deploys to https://shervinj.com
+# Commit and push changes to GitHub. GitHub Actions builds and deploys to https://sherver.in
 set -e
 
 MSG="${1:-Update site $(date '+%Y-%m-%d %H:%M')}"

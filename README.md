@@ -1,6 +1,6 @@
 # Shervin's Portfolio
 
-Personal portfolio website — [shervinj.com](https://shervinj.com)
+Personal portfolio website — [sherver.in](https://sherver.in)
 
 Built with React, Vite, TypeScript and TailwindCSS. Hosted on GitHub Pages.
 
