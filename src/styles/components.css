@@ -1,0 +1,199 @@
+/* ══════════════════════════════════════
+   COMPONENTS — Reusable cyber UI classes
+   ══════════════════════════════════════ */
+
+/* Cyber card — glassmorphism neon */
+.cyber-card {
+  background: rgba(10, 10, 20, 0.75);
+  border: 1px solid rgba(0, 255, 65, 0.12);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-radius: 8px;
+  position: relative;
+  overflow: hidden;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.cyber-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(0, 255, 65, 0.03) 0%, transparent 60%);
+  pointer-events: none;
+}
+
+.cyber-card:hover {
+  border-color: rgba(0, 255, 65, 0.3);
+  box-shadow: 0 0 20px rgba(0, 255, 65, 0.06), inset 0 0 20px rgba(0, 255, 65, 0.02);
+}
+
+/* Neon border glow */
+.neon-border {
+  border: 1px solid rgba(0, 255, 65, 0.18);
+  box-shadow: 0 0 0 0 rgba(0, 255, 65, 0);
+  transition: box-shadow 0.3s ease, border-color 0.3s ease;
+}
+
+.neon-border:hover {
+  border-color: rgba(0, 255, 65, 0.4);
+  box-shadow: 0 0 12px rgba(0, 255, 65, 0.15), inset 0 0 12px rgba(0, 255, 65, 0.04);
+}
+
+/* Cyan border variant */
+.cyan-border {
+  border: 1px solid rgba(0, 229, 255, 0.18);
+  transition: box-shadow 0.3s ease, border-color 0.3s ease;
+}
+
+.cyan-border:hover {
+  border-color: rgba(0, 229, 255, 0.4);
+  box-shadow: 0 0 12px rgba(0, 229, 255, 0.15);
+}
+
+/* Neon glow text */
+.neon-glow {
+  color: #00ff41;
+  text-shadow: 0 0 8px rgba(0, 255, 65, 0.6), 0 0 20px rgba(0, 255, 65, 0.3);
+}
+
+.cyan-glow {
+  color: #00e5ff;
+  text-shadow: 0 0 8px rgba(0, 229, 255, 0.6), 0 0 20px rgba(0, 229, 255, 0.3);
+}
+
+/* Hex clip path for profile images */
+.hex-clip {
+  clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
+}
+
+/* Pulse ring animation */
+.pulse-ring {
+  position: relative;
+}
+
+.pulse-ring::after {
+  content: '';
+  position: absolute;
+  inset: -4px;
+  border-radius: inherit;
+  border: 2px solid rgba(0, 255, 65, 0.4);
+  animation: pulse-ring-anim 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+@keyframes pulse-ring-anim {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.4; transform: scale(1.04); }
+}
+
+/* Section header — code comment style */
+.section-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.65rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: rgba(0, 255, 65, 0.5);
+  margin-bottom: 0.5rem;
+}
+
+/* Cyber button */
+.cyber-btn {
+  font-family: 'Orbitron', monospace;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding: 0.6rem 1.5rem;
+  border: 1px solid rgba(0, 255, 65, 0.5);
+  background: rgba(0, 255, 65, 0.05);
+  color: #00ff41;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.cyber-btn::before {
+  content: '';
+  position: absolute;
+  top: 0; left: -100%;
+  width: 100%; height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(0, 255, 65, 0.12), transparent);
+  transition: left 0.4s ease;
+}
+
+.cyber-btn:hover::before {
+  left: 100%;
+}
+
+.cyber-btn:hover {
+  border-color: #00ff41;
+  box-shadow: 0 0 20px rgba(0, 255, 65, 0.25), inset 0 0 20px rgba(0, 255, 65, 0.06);
+  color: #00ff41;
+}
+
+/* Skill bar */
+.skill-bar-track {
+  height: 3px;
+  background: rgba(0, 255, 65, 0.08);
+  border-radius: 2px;
+  overflow: hidden;
+  position: relative;
+}
+
+.skill-bar-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #00ff41, #00e5ff);
+  border-radius: 2px;
+  box-shadow: 0 0 8px rgba(0, 255, 65, 0.5);
+  transition: width 1.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Status indicator dot */
+.status-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  display: inline-block;
+  flex-shrink: 0;
+}
+
+.status-dot.active {
+  background: #00ff41;
+  box-shadow: 0 0 6px #00ff41;
+  animation: blink-dot 2s ease infinite;
+}
+
+.status-dot.amber {
+  background: #ffb300;
+  box-shadow: 0 0 6px #ffb300;
+}
+
+.status-dot.red {
+  background: #ff1744;
+  box-shadow: 0 0 6px #ff1744;
+  animation: blink-dot 1s ease infinite;
+}
+
+@keyframes blink-dot {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.3; }
+}
+
+/* Corner accent decorators */
+.corner-tl::before,
+.corner-tl::after {
+  content: '';
+  position: absolute;
+  top: 0; left: 0;
+}
+
+.corner-tl::before {
+  width: 12px; height: 1px;
+  background: #00ff41;
+}
+
+.corner-tl::after {
+  width: 1px; height: 12px;
+  background: #00ff41;
+}

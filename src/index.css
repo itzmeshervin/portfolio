@@ -1,0 +1,6 @@
+/* Single entry point for all styles */
+@import './globals.css';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;

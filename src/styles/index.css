@@ -1,0 +1,15 @@
+/* ══════════════════════════════════════
+   STYLES INDEX — Import all style modules
+   ══════════════════════════════════════ */
+
+@import './fonts.css';
+@import './themes.css';
+@import './base.css';
+@import './scrollbar.css';
+@import './glitch.css';
+@import './terminal.css';
+@import './components.css';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;

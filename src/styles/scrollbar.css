@@ -1,0 +1,24 @@
+/* ══════════════════════════════════════
+   SCROLLBAR — Custom cyber scrollbar
+   ══════════════════════════════════════ */
+
+::-webkit-scrollbar {
+  width: 4px;
+  height: 4px;
+}
+
+::-webkit-scrollbar-track {
+  background: #05050c;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #00ff41;
+  border-radius: 2px;
+  box-shadow: 0 0 6px #00ff41;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #00e5ff;
+  box-shadow: 0 0 8px #00e5ff;
+}
+

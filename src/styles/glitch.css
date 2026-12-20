@@ -1,0 +1,90 @@
+/* ══════════════════════════════════════
+   GLITCH — Hacker text glitch effects
+   ══════════════════════════════════════ */
+
+.glitch-text {
+  position: relative;
+  display: inline-block;
+}
+
+.glitch-text::before,
+.glitch-text::after {
+  content: attr(data-text);
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.glitch-text::before {
+  color: #00e5ff;
+  animation: glitch-before 3s infinite linear alternate-reverse;
+  clip-path: polygon(0 0, 100% 0, 100% 33%, 0 33%);
+}
+
+.glitch-text::after {
+  color: #ff1744;
+  animation: glitch-after 2.5s infinite linear alternate-reverse;
+  clip-path: polygon(0 66%, 100% 66%, 100% 100%, 0 100%);
+}
+
+@keyframes glitch-before {
+  0% { transform: translate(-2px, -1px); opacity: 0.8; }
+  20% { transform: translate(2px, 0); opacity: 0; }
+  40% { transform: translate(-1px, 2px); opacity: 0.8; }
+  60% { transform: translate(1px, -1px); opacity: 0; }
+  80% { transform: translate(-3px, 1px); opacity: 0.8; }
+  100% { transform: translate(0, 0); opacity: 0; }
+}
+
+@keyframes glitch-after {
+  0% { transform: translate(2px, 1px); opacity: 0.8; }
+  25% { transform: translate(-2px, 0); opacity: 0; }
+  50% { transform: translate(1px, -2px); opacity: 0.8; }
+  75% { transform: translate(-1px, 1px); opacity: 0; }
+  100% { transform: translate(3px, -1px); opacity: 0.8; }
+}
+
+/* Slow glitch variant — subtle for headings */
+.glitch-slow::before { animation-duration: 6s; }
+.glitch-slow::after { animation-duration: 5s; }
+
+/* Hover-only glitch */
+.glitch-hover::before,
+.glitch-hover::after {
+  opacity: 0;
+  animation: none;
+}
+.glitch-hover:hover::before {
+  animation: glitch-before 0.4s steps(1) infinite;
+  opacity: 1;
+}
+.glitch-hover:hover::after {
+  animation: glitch-after 0.3s steps(1) infinite;
+  opacity: 1;
+}
+
+/* Profile photo glitch overlay */
+.glitch {
+  position: relative;
+  overflow: hidden;
+}
+
+.hacker-flash {
+  transition: opacity 0.1s;
+}
+
+.glitch:hover .hacker-flash {
+  animation: hacker-flash-anim 0.6s steps(1) forwards;
+}
+
+@keyframes hacker-flash-anim {
+  0%   { opacity: 0; }
+  10%  { opacity: 0.7; }
+  20%  { opacity: 0; }
+  30%  { opacity: 0.5; }
+  50%  { opacity: 0; }
+  60%  { opacity: 0.3; }
+  100% { opacity: 0; }
+}
