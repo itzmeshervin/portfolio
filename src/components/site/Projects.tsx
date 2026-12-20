@@ -7,6 +7,7 @@ const Projects: React.FC = () => (
   <section id="projects" className="py-24 md:py-32">
     <Container>
       <SectionHeading
+        index="04"
         eyebrow="Projects"
         title={<>Things I've <span className="font-serif italic font-normal text-gradient">built.</span></>}
         description="Open-source security tooling, from vulnerability scanning to real-time monitoring."

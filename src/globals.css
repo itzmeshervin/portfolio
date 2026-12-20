@@ -101,14 +101,41 @@ section[id] {
   -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
 }
 
-/* Brighter grid lines under the cursor in the hero (Hero.tsx) */
-.hero-glow-grid {
-  background-image:
-    linear-gradient(rgb(var(--brand) / 0.35) 1px, transparent 1px),
-    linear-gradient(90deg, rgb(var(--brand) / 0.35) 1px, transparent 1px);
-  background-size: 56px 56px;
-  mask-image: radial-gradient(260px circle at var(--gx, 50%) var(--gy, -400px), #000, transparent 70%);
-  -webkit-mask-image: radial-gradient(260px circle at var(--gx, 50%) var(--gy, -400px), #000, transparent 70%);
+/* Hex field in the hero (GlyphField): faint near the top, bright around the cursor */
+.glyph-field {
+  opacity: 0.75;
+  mask-image:
+    radial-gradient(230px circle at var(--gx, 50%) var(--gy, -400px), #000, transparent 75%),
+    radial-gradient(ellipse 70% 55% at 50% 0%, rgba(0, 0, 0, 0.13), transparent 80%);
+  -webkit-mask-image:
+    radial-gradient(230px circle at var(--gx, 50%) var(--gy, -400px), #000, transparent 75%),
+    radial-gradient(ellipse 70% 55% at 50% 0%, rgba(0, 0, 0, 0.13), transparent 80%);
+}
+
+/* HUD corner brackets that close in on hovered cards (Card in ui.tsx) */
+.spotlight::after {
+  --c: rgb(var(--brand));
+  --l: 16px;
+  content: '';
+  position: absolute;
+  inset: 14px;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.3s ease, inset 0.3s ease;
+  background:
+    linear-gradient(var(--c), var(--c)) top left / var(--l) 1.5px,
+    linear-gradient(var(--c), var(--c)) top left / 1.5px var(--l),
+    linear-gradient(var(--c), var(--c)) top right / var(--l) 1.5px,
+    linear-gradient(var(--c), var(--c)) top right / 1.5px var(--l),
+    linear-gradient(var(--c), var(--c)) bottom left / var(--l) 1.5px,
+    linear-gradient(var(--c), var(--c)) bottom left / 1.5px var(--l),
+    linear-gradient(var(--c), var(--c)) bottom right / var(--l) 1.5px,
+    linear-gradient(var(--c), var(--c)) bottom right / 1.5px var(--l);
+  background-repeat: no-repeat;
+}
+.spotlight:hover::after {
+  opacity: 0.9;
+  inset: 9px;
 }
 
 @keyframes blink {

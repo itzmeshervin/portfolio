@@ -9,6 +9,7 @@ const Skills: React.FC = () => (
   <section id="skills" className="py-24 md:py-32">
     <Container>
       <SectionHeading
+        index="03"
         eyebrow="Skills"
         title={<>A toolkit for <span className="font-serif italic font-normal text-gradient">both sides</span> of security.</>}
         description="From building detections that catch attackers to thinking like one during an engagement."

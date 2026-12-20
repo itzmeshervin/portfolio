@@ -55,6 +55,7 @@ const Contact: React.FC = () => {
     <section id="contact" className="py-24 md:py-32">
       <Container>
         <SectionHeading
+          index="05"
           eyebrow="Contact"
           title={<>Let's make something <span className="font-serif italic font-normal text-gradient">secure.</span></>}
           description="Have a question, a security project in mind or an idea to collaborate on? Send a message — I usually reply within 24 hours."

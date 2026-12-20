@@ -7,6 +7,7 @@ const About: React.FC = () => (
   <section id="about" className="py-24 md:py-32">
     <Container>
       <SectionHeading
+        index="01"
         eyebrow="About"
         title={<>Defending systems by understanding <span className="font-serif italic font-normal text-gradient">how they break.</span></>}
       />

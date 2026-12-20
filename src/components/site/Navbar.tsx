@@ -56,9 +56,9 @@ const Navbar: React.FC = () => {
             : 'border-transparent bg-transparent'
         }`}
       >
-        <a href="#top" className="flex items-center gap-2.5 font-semibold tracking-tight" onClick={() => setOpen(false)}>
-          <span className="grid h-8 w-8 place-items-center rounded-lg bg-brand font-mono text-sm font-bold text-brand-fg">SJ</span>
-          <span className="hidden sm:inline">Shervin J</span>
+        <a href="#top" aria-label="Shervin J — back to top" className="flex items-center font-mono text-[15px] font-medium tracking-tight" onClick={() => setOpen(false)}>
+          <span className="text-brand">~/</span>shervin
+          <span className="text-brand" style={{ animation: 'blink 1s step-end infinite' }}>_</span>
         </a>
 
         <ul className="hidden items-center gap-1 md:flex">

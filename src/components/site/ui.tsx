@@ -1,5 +1,6 @@
 import React from 'react';
 import { motion } from 'framer-motion';
+import { Scramble } from './hacker';
 
 export const Reveal: React.FC<{ children: React.ReactNode; delay?: number; className?: string }> = ({
   children, delay = 0, className,
@@ -15,11 +16,15 @@ export const Reveal: React.FC<{ children: React.ReactNode; delay?: number; class
   </motion.div>
 );
 
-export const SectionHeading: React.FC<{ eyebrow: string; title: React.ReactNode; description?: string }> = ({
-  eyebrow, title, description,
+export const SectionHeading: React.FC<{ index: string; eyebrow: string; title: React.ReactNode; description?: string }> = ({
+  index, eyebrow, title, description,
 }) => (
   <Reveal className="mb-10 md:mb-14 max-w-2xl">
-    <p className="font-mono text-xs uppercase tracking-[0.2em] text-brand mb-4">{eyebrow}</p>
+    <p className="mb-5 flex items-center gap-3 font-mono text-sm">
+      <span className="text-brand">{index}</span>
+      <span className="h-px w-8 bg-line/20" />
+      <Scramble text={`~/${eyebrow.toLowerCase()}`} className="text-subtle" />
+    </p>
     <h2 className="text-3xl sm:text-4xl md:text-5xl font-semibold tracking-tight leading-[1.1]">{title}</h2>
     {description && <p className="mt-4 text-subtle text-base md:text-lg leading-relaxed">{description}</p>}
   </Reveal>

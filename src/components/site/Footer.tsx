@@ -9,6 +9,9 @@ const Footer: React.FC = () => (
       <div className="text-center sm:text-left">
         <p className="font-semibold">{PROFILE.name}</p>
         <p className="mt-1 text-sm text-subtle">© {new Date().getFullYear()} · {PROFILE.role}</p>
+        <p className="mt-3 font-mono text-xs text-subtle">
+          <span className="text-brand">❯</span> exit 0 <span className="text-subtle/60">— session closed. thanks for stopping by.</span>
+        </p>
       </div>
       <div className="flex items-center gap-2 text-sm">
         <a href={PROFILE.socials.github} target="_blank" rel="noopener noreferrer" className="rounded-lg px-3 py-2 text-subtle transition-colors hover:text-fg">GitHub</a>

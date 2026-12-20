@@ -6,6 +6,7 @@ const Experience: React.FC = () => (
   <section id="experience" className="py-24 md:py-32">
     <Container>
       <SectionHeading
+        index="02"
         eyebrow="Experience"
         title={<>Where I've been <span className="font-serif italic font-normal text-gradient">putting in the work.</span></>}
       />
