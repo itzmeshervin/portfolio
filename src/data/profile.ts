@@ -6,6 +6,7 @@ export const PROFILE = {
   company: 'ThinkPalm Technologies',
   location: 'Kochi, Kerala, India',
   email: 'itzmeshervin@gmail.com',
+  photo: '/me.jpg',
   focus: ['SIEM Engineering', 'Cloud Security', 'VAPT', 'CAASM'],
   summary:
     'Currently at ThinkPalm Technologies, I build detection pipelines with Wazuh SIEM, monitor cloud security posture, manage attack surfaces with CAASM platforms, and break web and mobile apps so attackers can’t.',

@@ -3,7 +3,7 @@ import { motion } from 'framer-motion';
 import { ArrowRight, Github, Linkedin } from 'lucide-react';
 import { PROFILE, TOOLS } from '@/data/profile';
 import { Container } from './ui';
-import ProfileTerminal from './ProfileTerminal';
+import HackerPhoto from './HackerPhoto';
 
 const ease = [0.21, 0.47, 0.32, 0.98] as const;
 const rise = (delay: number) => ({
@@ -83,10 +83,10 @@ const Hero: React.FC = () => (
           initial={{ opacity: 0, y: 24 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.9, delay: 0.3, ease }}
-          className="relative mx-auto w-full max-w-xl lg:max-w-none"
+          className="relative mx-auto w-full max-w-[22rem] sm:max-w-sm lg:max-w-[26rem]"
         >
           <div aria-hidden className="absolute -inset-8 -z-10 rounded-[3rem] bg-gradient-to-br from-brand/20 via-transparent to-brand-2/20 blur-3xl" />
-          <ProfileTerminal />
+          <HackerPhoto />
         </motion.div>
       </div>
     </Container>
