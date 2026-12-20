@@ -22,7 +22,7 @@ export const PROFILE = {
 export const STATS = [
   { value: '4', label: 'Security roles' },
   { value: '2', label: 'Certifications' },
-  { value: '2×', label: 'IEEEXtreme competitor' },
+  { value: '2', label: 'Open-source security tools' },
 ];
 
 export interface Experience {
@@ -113,7 +113,6 @@ export const TOOLS = [
 export const CERTIFICATIONS = [
   { name: 'eJPT', full: 'eLearnSecurity Junior Penetration Tester', year: '2026' },
   { name: 'CNSP', full: 'Certified Network Security Practitioner — The SecOps Group', year: '2024' },
-  { name: 'IEEEXtreme', full: 'IEEEXtreme 17.0 & 18.0 Competitor', year: '2023–24' },
 ];
 
 export const EDUCATION = {
