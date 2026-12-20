@@ -101,71 +101,14 @@ section[id] {
   -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
 }
 
-/* ─── Hacker photo (HackerPhoto.tsx) ─────────────────────────── */
-.hacker-photo { cursor: crosshair; }
-.hacker-photo .hp-base {
-  filter: grayscale(1) contrast(1.3) brightness(0.8);
-  transform: scale(1.02);
-  transition: filter 0.6s ease, transform 0.8s ease;
-}
-/* Lime duotone: keeps the photo's light and shade, swaps its colour */
-.hacker-photo .hp-tint {
-  background: linear-gradient(180deg, #a3e635, #14b8a6);
-  mix-blend-mode: color;
-  opacity: 0.9;
-  transition: opacity 0.6s ease;
-}
-.hacker-photo .hp-scanlines {
-  background: repeating-linear-gradient(0deg, rgba(0, 0, 0, 0.28) 0 1px, transparent 1px 3px);
-  transition: opacity 0.6s ease;
-}
-.hacker-photo .hp-beam {
-  background: linear-gradient(180deg, transparent, rgba(190, 242, 100, 0.22) 85%, rgba(190, 242, 100, 0.6));
-  mix-blend-mode: screen;
-  animation: hp-beam 4.5s cubic-bezier(0.45, 0, 0.55, 1) infinite;
-}
-.hacker-photo .hp-glitch {
-  opacity: 0;
-  mix-blend-mode: screen;
-  pointer-events: none;
-}
-.hacker-photo .hp-glitch-a {
-  filter: grayscale(1) sepia(1) saturate(6) hue-rotate(130deg) brightness(0.9);
-  animation: hp-glitch-a 5s steps(1) infinite;
-}
-.hacker-photo .hp-glitch-b {
-  filter: grayscale(1) sepia(1) saturate(6) hue-rotate(-50deg) brightness(0.8);
-  animation: hp-glitch-b 5s steps(1) infinite;
-}
-
-/* Reveal the real photo */
-.hacker-photo:hover .hp-base,
-.hacker-photo.is-revealed .hp-base { filter: none; transform: scale(1); }
-.hacker-photo:hover .hp-tint,
-.hacker-photo.is-revealed .hp-tint { opacity: 0; }
-.hacker-photo:hover .hp-scanlines,
-.hacker-photo.is-revealed .hp-scanlines { opacity: 0.35; }
-.hacker-photo:hover .hp-glitch,
-.hacker-photo.is-revealed .hp-glitch { animation: none; opacity: 0; }
-
-@keyframes hp-beam {
-  0%   { transform: translateY(-100%); }
-  100% { transform: translateY(400%); }
-}
-@keyframes hp-glitch-a {
-  0%, 86%, 100% { opacity: 0; clip-path: inset(0 0 100% 0); transform: none; }
-  87% { opacity: 0.85; clip-path: inset(14% 0 72% 0); transform: translate(-10px, 0); }
-  89% { clip-path: inset(48% 0 34% 0); transform: translate(8px, 0); }
-  91% { clip-path: inset(76% 0 8% 0); transform: translate(-6px, 0); }
-  93% { clip-path: inset(28% 0 58% 0); transform: translate(12px, 0); }
-  94% { opacity: 0; }
-}
-@keyframes hp-glitch-b {
-  0%, 87%, 100% { opacity: 0; clip-path: inset(0 0 100% 0); transform: none; }
-  88% { opacity: 0.8; clip-path: inset(60% 0 22% 0); transform: translate(9px, 0); }
-  90% { clip-path: inset(6% 0 82% 0); transform: translate(-12px, 0); }
-  92% { clip-path: inset(38% 0 44% 0); transform: translate(6px, 0); }
-  94% { opacity: 0; }
+/* Brighter grid lines under the cursor in the hero (Hero.tsx) */
+.hero-glow-grid {
+  background-image:
+    linear-gradient(rgb(var(--brand) / 0.35) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(var(--brand) / 0.35) 1px, transparent 1px);
+  background-size: 56px 56px;
+  mask-image: radial-gradient(260px circle at var(--gx, 50%) var(--gy, -400px), #000, transparent 70%);
+  -webkit-mask-image: radial-gradient(260px circle at var(--gx, 50%) var(--gy, -400px), #000, transparent 70%);
 }
 
 @keyframes blink {
