@@ -7,19 +7,18 @@ import { BrowserRouter, Routes, Route } from "react-router-dom";
 import { TerminalConsole } from "./components/TerminalConsole";
 
 const Index    = lazy(() => import("./pages/Index"));
-const About    = lazy(() => import("./pages/About"));
-const Projects = lazy(() => import("./pages/Projects"));
-const Contact  = lazy(() => import("./pages/Contact"));
 const NotFound = lazy(() => import("./pages/NotFound"));
+
+// The site is a single page; these paths scroll to their section
+const SECTIONS = ["about", "experience", "skills", "projects", "contact"];
 
 const queryClient = new QueryClient();
 
 const Loader = () => (
-  <div style={{ minHeight: '100vh', background: '#060912', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-    <div style={{ display: 'flex', gap: 6 }}>
+  <div className="flex min-h-screen items-center justify-center bg-bg">
+    <div className="flex gap-1.5">
       {[0, 1, 2].map(i => (
-        <span key={i} style={{
-          width: 8, height: 8, borderRadius: '50%', background: '#8B5CF6',
+        <span key={i} className="h-2 w-2 rounded-full bg-brand" style={{
           animation: 'blink 1s ease-in-out infinite',
           animationDelay: `${i * 0.2}s`,
         }} />
@@ -37,9 +36,7 @@ const App = () => (
         <Suspense fallback={<Loader />}>
           <Routes>
             <Route path="/"         element={<Index />} />
-            <Route path="/about"    element={<About />} />
-            <Route path="/projects" element={<Projects />} />
-            <Route path="/contact"  element={<Contact />} />
+            {SECTIONS.map(id => <Route key={id} path={`/${id}`} element={<Index />} />)}
             <Route path="*"         element={<NotFound />} />
           </Routes>
           <TerminalConsole />

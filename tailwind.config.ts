@@ -63,11 +63,20 @@ export default {
 					border: 'hsl(var(--sidebar-border))',
 					ring: 'hsl(var(--sidebar-ring))'
 				},
-				// Hacker palette
-				neon: '#00ff41',
-				'neon-dim': '#00cc33',
-				cyber: '#00e5ff',
-				'cyber-dim': '#00b3cc',
+				// Site palette (CSS variables, switch with data-theme)
+				bg: 'rgb(var(--bg) / <alpha-value>)',
+				surface: 'rgb(var(--surface) / <alpha-value>)',
+				fg: 'rgb(var(--fg) / <alpha-value>)',
+				subtle: 'rgb(var(--muted) / <alpha-value>)',
+				line: 'rgb(var(--line) / <alpha-value>)',
+				brand: 'rgb(var(--brand) / <alpha-value>)',
+				'brand-2': 'rgb(var(--brand-2) / <alpha-value>)',
+				'brand-fg': 'rgb(var(--brand-fg) / <alpha-value>)',
+				// Terminal palette mapped onto the site palette
+				neon: 'rgb(var(--brand) / <alpha-value>)',
+				'neon-dim': 'rgb(var(--brand) / <alpha-value>)',
+				cyber: 'rgb(var(--brand-2) / <alpha-value>)',
+				'cyber-dim': 'rgb(var(--brand-2) / <alpha-value>)',
 				amber: '#ffb300',
 				'red-alert': '#ff1744',
 				darkbg: '#05050c',
@@ -80,9 +89,11 @@ export default {
 				sm: 'calc(var(--radius) - 4px)'
 			},
 			fontFamily: {
-				mono: ['JetBrains Mono', 'Courier New', 'monospace'],
+				sans: ['Geist', 'system-ui', 'sans-serif'],
+				serif: ['Instrument Serif', 'Georgia', 'serif'],
+				mono: ['Geist Mono', 'ui-monospace', 'monospace'],
 				orbitron: ['Orbitron', 'sans-serif'],
-				terminal: ['Share Tech Mono', 'monospace'],
+				terminal: ['Geist Mono', 'ui-monospace', 'monospace'],
 				grotesk: ['Space Grotesk', 'sans-serif'],
 				// Legacy aliases
 				spacemono: ['JetBrains Mono', 'monospace'],
@@ -94,6 +105,10 @@ export default {
 				'grid-pattern': "url(\"data:image/svg+xml,%3Csvg width='40' height='40' viewBox='0 0 40 40' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0 0 L40 0 L40 40 L0 40 Z' fill='none' stroke='rgba(0,255,65,0.035)' stroke-width='0.5'/%3E%3C/svg%3E\")",
 			},
 			keyframes: {
+				marquee: {
+					from: { transform: 'translateX(0)' },
+					to: { transform: 'translateX(-50%)' }
+				},
 				'accordion-down': {
 					from: { height: '0' },
 					to: { height: 'var(--radix-accordion-content-height)' }
@@ -165,6 +180,7 @@ export default {
 				}
 			},
 			animation: {
+				marquee: 'marquee 40s linear infinite',
 				'accordion-down': 'accordion-down 0.2s ease-out',
 				'accordion-up': 'accordion-up 0.2s ease-out',
 				'text-blink': 'text-blink 1s step-end infinite',

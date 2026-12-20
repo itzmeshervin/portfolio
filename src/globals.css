@@ -1,59 +1,30 @@
-/* Global keyframes — the ONLY CSS file that matters now.
-   All component styles are inline. */
+/* Design tokens. Colors are RGB channels so Tailwind can apply opacity (bg-brand/10). */
 
-/* ─── Animations ──────────────────────────────────────────────── */
-@keyframes aurora {
-  0%,100% { transform: translate(0,0) scale(1); }
-  33%      { transform: translate(70px,-50px) scale(1.15); }
-  66%      { transform: translate(-50px,35px) scale(0.92); }
-}
-@keyframes aurora2 {
-  0%,100% { transform: translate(0,0) scale(1); }
-  33%      { transform: translate(-90px,60px) scale(1.1); }
-  66%      { transform: translate(55px,-35px) scale(1.05); }
-}
-@keyframes aurora3 {
-  0%,100% { transform: translate(0,0) scale(1); }
-  50%      { transform: translate(40px,70px) scale(1.2); }
-}
-@keyframes blink {
-  0%,100% { opacity: 1; }
-  50%      { opacity: 0; }
-}
-@keyframes pulse-ring {
-  0%   { transform: scale(0.8); opacity: 0.8; }
-  100% { transform: scale(2.2); opacity: 0; }
-}
-@keyframes float {
-  0%,100% { transform: translateY(0); }
-  50%      { transform: translateY(-10px); }
-}
-@keyframes spin-slow {
-  from { transform: rotate(0deg); }
-  to   { transform: rotate(360deg); }
-}
-@keyframes shimmer {
-  0%   { background-position: -400px 0; }
-  100% { background-position: 400px 0; }
-}
-@keyframes fadeIn {
-  from { opacity: 0; transform: translateY(18px); }
-  to   { opacity: 1; transform: translateY(0); }
-}
-@keyframes cursor-blink {
-  0%,100% { opacity: 1; }
-  50%      { opacity: 0; }
-}
-@keyframes scan {
-  0%   { top: -4px; }
-  100% { top: 100%; }
-}
-@keyframes gradient-x {
-  0%,100% { background-position: 0% 50%; }
-  50%      { background-position: 100% 50%; }
+:root,
+[data-theme="dark"] {
+  --bg: 9 9 11;
+  --surface: 19 19 23;
+  --fg: 244 244 245;
+  --muted: 161 161 170;
+  --line: 255 255 255;
+  --brand: 190 242 100;
+  --brand-2: 45 212 191;
+  --brand-fg: 9 9 11;
+  color-scheme: dark;
 }
 
-/* ─── Reset ───────────────────────────────────────────────────── */
+[data-theme="light"] {
+  --bg: 250 250 247;
+  --surface: 255 255 255;
+  --fg: 24 24 27;
+  --muted: 82 82 91;
+  --line: 9 9 11;
+  --brand: 77 124 15;
+  --brand-2: 15 118 110;
+  --brand-fg: 255 255 255;
+  color-scheme: light;
+}
+
 *, *::before, *::after {
   box-sizing: border-box;
   margin: 0;
@@ -62,23 +33,89 @@
 
 html {
   scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
 }
 
 body {
-  font-family: 'Inter', system-ui, sans-serif;
-  background: #060912;
-  color: #E8EAF0;
+  font-family: 'Geist', system-ui, sans-serif;
+  background: rgb(var(--bg));
+  color: rgb(var(--fg));
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+section[id] {
+  scroll-margin-top: 5.5rem;
 }
 
 ::selection {
-  background: rgba(139, 92, 246, 0.35);
-  color: #fff;
+  background: rgb(var(--brand) / 0.3);
 }
 
-/* ─── Scrollbar ───────────────────────────────────────────────── */
-::-webkit-scrollbar       { width: 3px; height: 3px; }
-::-webkit-scrollbar-track { background: #060912; }
-::-webkit-scrollbar-thumb { background: rgba(139,92,246,0.4); border-radius: 2px; }
-::-webkit-scrollbar-thumb:hover { background: rgba(139,92,246,0.7); }
+:focus-visible {
+  outline: 2px solid rgb(var(--brand));
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+/* Faint grid that fades out from the top of the page */
+.bg-grid {
+  background-image:
+    linear-gradient(rgb(var(--line) / 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(var(--line) / 0.05) 1px, transparent 1px);
+  background-size: 56px 56px;
+  mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, #000 30%, transparent 75%);
+  -webkit-mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, #000 30%, transparent 75%);
+}
+
+.text-gradient {
+  background: linear-gradient(110deg, rgb(var(--brand)), rgb(var(--brand-2)));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Card that lights up under the cursor (see useSpotlight) */
+.spotlight {
+  position: relative;
+  isolation: isolate;
+}
+.spotlight::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(420px circle at var(--x, 50%) var(--y, 50%), rgb(var(--brand) / 0.08), transparent 45%);
+  opacity: 0;
+  transition: opacity 0.3s;
+  z-index: -1;
+  pointer-events: none;
+}
+.spotlight:hover::before {
+  opacity: 1;
+}
+
+.mask-fade-x {
+  mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+}
+
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-track { background: rgb(var(--bg)); }
+::-webkit-scrollbar-thumb { background: rgb(var(--line) / 0.12); border-radius: 8px; border: 2px solid rgb(var(--bg)); }
+::-webkit-scrollbar-thumb:hover { background: rgb(var(--line) / 0.22); }

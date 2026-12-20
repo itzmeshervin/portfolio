@@ -1,21 +1,16 @@
 {
-  "name": "Shervin J - Cybersecurity Specialist & Penetration Tester",
+  "name": "Shervin J — Cybersecurity Engineer",
   "short_name": "Shervin J",
-  "description": "Portfolio of Shervin J, Cybersecurity Specialist & Penetration Tester",
+  "description": "Portfolio of Shervin J, Cybersecurity Engineer",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#ffffff",
-  "theme_color": "#000000",
+  "background_color": "#09090b",
+  "theme_color": "#09090b",
   "icons": [
     {
-      "src": "/android-chrome-192x192.png",
-      "sizes": "192x192",
-      "type": "image/png"
-    },
-    {
-      "src": "/android-chrome-512x512.png",
-      "sizes": "512x512",
-      "type": "image/png"
+      "src": "/favicon.ico",
+      "sizes": "48x48",
+      "type": "image/x-icon"
     }
   ]
-} 
+}

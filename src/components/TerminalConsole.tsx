@@ -99,7 +99,7 @@ export const TerminalConsole: React.FC = () => {
         output = (
           <div className="mt-2 pl-2 border-l-2 border-neon/30">
             <p><span className="text-neon/60">Name:</span> Shervin J</p>
-            <p><span className="text-neon/60">Role:</span> Cybersecurity Trainee @ ThinkPalm Technologies</p>
+            <p><span className="text-neon/60">Role:</span> Cybersecurity Engineer @ ThinkPalm Technologies</p>
             <p><span className="text-neon/60">Focus:</span> SIEM, Cloud Security, CAASM, VAPT</p>
             <p><span className="text-neon/60">Location:</span> Kerala, India</p>
             <p className="mt-2 text-cyber cursor-pointer hover:underline" onClick={() => navigate('/about')}>› Execute: /about.exe</p>
@@ -196,8 +196,9 @@ export const TerminalConsole: React.FC = () => {
   if (!isOpen) {
     return (
       <button
+        data-theme="dark"
         onClick={() => setIsOpen(true)}
-        className="fixed bottom-6 right-6 z-50 p-3 bg-[#050508] border border-neon/40 text-neon rounded hover:bg-neon/10 hover:shadow-[0_0_15px_rgba(0,255,65,0.3)] transition-all duration-300 group shadow-lg flex items-center justify-center"
+        className="fixed bottom-5 right-5 z-40 p-3 bg-surface/80 backdrop-blur-xl border border-line/10 text-neon rounded-2xl hover:border-neon/40 hover:bg-neon/10 transition-all duration-300 group shadow-lg flex items-center justify-center"
         aria-label="Open Terminal"
       >
         <TerminalIcon size={24} className="group-hover:scale-110 transition-transform" />
@@ -209,11 +210,12 @@ export const TerminalConsole: React.FC = () => {
 
   // Terminal window state
   return (
-    <div 
+    <div
+      data-theme="dark"
       className={`fixed z-50 transition-all duration-300 ease-in-out font-mono ${
         isMaximized 
           ? 'inset-0 m-0' 
-          : 'bottom-6 right-6 w-full max-w-[90vw] md:max-w-[600px]'
+          : 'bottom-5 right-5 w-[calc(100vw-2.5rem)] md:w-[600px]'
       } ${
         isMinimized
           ? 'h-12'
@@ -222,10 +224,10 @@ export const TerminalConsole: React.FC = () => {
             : 'h-[400px] max-h-[80vh]'
       }`}
     >
-      <div className={`flex flex-col w-full h-full terminal-window shadow-[0_10px_40px_rgba(0,0,0,0.8)] border border-neon/30 ${isMaximized ? 'rounded-none' : 'rounded-lg'}`}>
+      <div className={`flex flex-col w-full h-full overflow-hidden shadow-2xl border border-line/10 ${isMaximized ? 'rounded-none' : 'rounded-2xl'}`}>
         
         {/* Header bar */}
-        <div className="terminal-header bg-neon/10 border-b border-neon/20 px-4 py-2 flex items-center justify-between select-none">
+        <div className="bg-surface border-b border-line/10 px-4 py-2 flex items-center justify-between select-none">
           <div className="flex items-center gap-3">
             <div className="flex items-center gap-1.5">
               <button 
@@ -263,14 +265,14 @@ export const TerminalConsole: React.FC = () => {
         {/* Content area */}
         {!isMinimized && (
           <div 
-            className="flex-1 bg-[#020204] p-4 overflow-y-auto text-xs md:text-sm scrollbar-thin font-terminal text-neon"
+            className="flex-1 bg-[#0b0b0e] p-4 overflow-y-auto text-xs md:text-sm scrollbar-thin font-terminal text-neon"
             onClick={() => inputRef.current?.focus()}
           >
             {/* Boot sequence */}
             {isBooting && (
               <div className="text-cyber/80 whitespace-pre-wrap leading-relaxed mb-4">
                 {bootText}
-                <span className="terminal-cursor ml-1" />
+                <span className="ml-1 inline-block h-[1em] w-2 align-text-bottom bg-cyber" style={{ animation: "blink 1s step-end infinite" }} />
               </div>
             )}
             

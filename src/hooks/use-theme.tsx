@@ -1,39 +1,27 @@
-import { useState, useEffect, createContext, useContext } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 
-type ThemeType = 'dark';
+export type Theme = 'dark' | 'light';
 
-type ThemeContextType = {
-  theme: ThemeType;
-  toggleTheme: () => void;
-  setTheme: (theme: ThemeType) => void;
-};
+// The initial theme is set by the inline script in index.html (saved choice, else OS preference).
+const current = (): Theme =>
+  document.documentElement.dataset.theme === 'light' ? 'light' : 'dark';
 
-const ThemeContext = createContext<ThemeContextType | undefined>(undefined);
+export function useTheme() {
+  const [theme, setTheme] = useState<Theme>(current);
 
-export function ThemeProvider({ children }: { children: React.ReactNode }) {
   useEffect(() => {
-    // Force dark mode
-    document.documentElement.classList.remove('light-mode');
-    document.documentElement.classList.add('dark');
-    localStorage.setItem('theme', 'dark');
+    document.documentElement.dataset.theme = theme;
+    document.querySelector('meta[name="theme-color"]')
+      ?.setAttribute('content', theme === 'light' ? '#fafaf7' : '#09090b');
+  }, [theme]);
+
+  const toggleTheme = useCallback(() => {
+    setTheme(t => {
+      const next = t === 'dark' ? 'light' : 'dark';
+      try { localStorage.setItem('theme', next); } catch { /* storage unavailable */ }
+      return next;
+    });
   }, []);
 
-  // No-op functions
-  const toggleTheme = () => {};
-  const setThemeExplicitly = () => {};
-
-  return (
-    <ThemeContext.Provider value={{ theme: 'dark', toggleTheme, setTheme: setThemeExplicitly }}>
-      {children}
-    </ThemeContext.Provider>
-  );
-};
-
-export const useTheme = () => {
-  const context = useContext(ThemeContext);
-  if (context === undefined) {
-    throw new Error('useTheme must be used within a ThemeProvider');
-  }
-  return context;
-};
-
+  return { theme, toggleTheme };
+}
