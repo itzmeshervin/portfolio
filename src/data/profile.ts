@@ -6,10 +6,9 @@ export const PROFILE = {
   company: 'ThinkPalm Technologies',
   location: 'Kochi, Kerala, India',
   email: 'itzmeshervin@gmail.com',
-  photo: '/profile.jpg',
   focus: ['SIEM Engineering', 'Cloud Security', 'VAPT', 'CAASM'],
   summary:
-    'Cybersecurity Engineer at ThinkPalm Technologies. I build detection pipelines with Wazuh SIEM, monitor cloud security posture, manage attack surfaces with CAASM platforms, and break web and mobile apps so attackers can’t.',
+    'Currently at ThinkPalm Technologies, I build detection pipelines with Wazuh SIEM, monitor cloud security posture, manage attack surfaces with CAASM platforms, and break web and mobile apps so attackers can’t.',
   about: [
     'I work on both sides of security. On the defensive side I engineer SIEM and EDR deployments, write detection rules and alert workflows, and watch cloud infrastructure for threats in real time.',
     'On the offensive side I run penetration tests against web and mobile applications, and my research has taken me into UAVs, IoT devices, firmware, wireless networks and RF analysis.',
@@ -37,7 +36,7 @@ export interface Experience {
 
 export const EXPERIENCE: Experience[] = [
   {
-    role: 'Cybersecurity Engineer',
+    role: 'Cybersecurity Trainee',
     company: 'ThinkPalm Technologies',
     location: 'Kochi, India',
     period: 'Oct 2026 — Present',

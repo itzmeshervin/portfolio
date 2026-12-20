@@ -99,7 +99,7 @@ export const TerminalConsole: React.FC = () => {
         output = (
           <div className="mt-2 pl-2 border-l-2 border-neon/30">
             <p><span className="text-neon/60">Name:</span> Shervin J</p>
-            <p><span className="text-neon/60">Role:</span> Cybersecurity Engineer @ ThinkPalm Technologies</p>
+            <p><span className="text-neon/60">Role:</span> Cybersecurity Trainee @ ThinkPalm Technologies</p>
             <p><span className="text-neon/60">Focus:</span> SIEM, Cloud Security, CAASM, VAPT</p>
             <p><span className="text-neon/60">Location:</span> Kerala, India</p>
             <p className="mt-2 text-cyber cursor-pointer hover:underline" onClick={() => navigate('/about')}>› Execute: /about.exe</p>

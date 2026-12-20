@@ -1,8 +1,9 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { ArrowRight, Github, Linkedin, MapPin, ShieldCheck } from 'lucide-react';
+import { ArrowRight, Github, Linkedin } from 'lucide-react';
 import { PROFILE, TOOLS } from '@/data/profile';
 import { Container } from './ui';
+import ProfileTerminal from './ProfileTerminal';
 
 const ease = [0.21, 0.47, 0.32, 0.98] as const;
 const rise = (delay: number) => ({
@@ -22,15 +23,7 @@ const Hero: React.FC = () => (
     <Container>
       <div className="grid items-center gap-14 lg:grid-cols-[1.15fr_0.85fr] lg:gap-10">
         <div>
-          <motion.div {...rise(0)} className="mb-7 inline-flex items-center gap-2.5 rounded-full border border-line/10 bg-surface/60 py-1.5 pl-2.5 pr-4 text-sm text-subtle backdrop-blur">
-            <span className="relative flex h-2 w-2">
-              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-brand opacity-70" />
-              <span className="relative inline-flex h-2 w-2 rounded-full bg-brand" />
-            </span>
-            Open to new opportunities
-          </motion.div>
-
-          <motion.h1 {...rise(0.08)} className="text-[3.4rem] font-semibold leading-[0.95] tracking-[-0.045em] sm:text-7xl lg:text-[6.5rem]">
+          <motion.h1 {...rise(0)} className="text-[3.4rem] font-semibold leading-[0.95] tracking-[-0.045em] sm:text-7xl lg:text-[6.5rem]">
             {PROFILE.name}
           </motion.h1>
 
@@ -86,55 +79,14 @@ const Hero: React.FC = () => (
           </motion.div>
         </div>
 
-        {/* Photo */}
         <motion.div
-          initial={{ opacity: 0, scale: 0.96 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 0.9, delay: 0.2, ease }}
-          className="relative mx-auto w-full max-w-[22rem] sm:max-w-sm lg:max-w-none"
+          initial={{ opacity: 0, y: 24 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.9, delay: 0.3, ease }}
+          className="relative mx-auto w-full max-w-xl lg:max-w-none"
         >
-          <div aria-hidden className="absolute -inset-6 -z-10 rounded-[3rem] bg-gradient-to-br from-brand/25 via-transparent to-brand-2/20 blur-3xl" />
-          <div className="overflow-hidden rounded-[2rem] border border-line/10 bg-surface p-2 shadow-2xl shadow-black/20">
-            <div className="relative aspect-[4/5] overflow-hidden rounded-[1.6rem]">
-              <img
-                src={PROFILE.photo}
-                alt={`Portrait of ${PROFILE.name}`}
-                className="h-full w-full object-cover object-[47%_30%]"
-              />
-              <div className="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-black/70 to-transparent" />
-              <div className="absolute inset-x-4 bottom-4 flex items-center justify-between text-white">
-                <div>
-                  <p className="text-[11px] uppercase tracking-[0.18em] text-white/60">Currently at</p>
-                  <p className="text-sm font-medium">{PROFILE.company}</p>
-                </div>
-                <span className="grid h-9 w-9 place-items-center rounded-full bg-white/15 backdrop-blur">
-                  <ShieldCheck size={17} />
-                </span>
-              </div>
-            </div>
-          </div>
-
-          <motion.div
-            initial={{ opacity: 0, x: -16 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.6, delay: 0.7, ease }}
-            className="absolute -left-3 top-8 flex items-center gap-2.5 rounded-2xl border border-line/10 bg-bg/80 px-3.5 py-2.5 shadow-xl backdrop-blur-xl sm:-left-8"
-          >
-            <span className="grid h-8 w-8 place-items-center rounded-lg bg-brand/15 text-brand"><ShieldCheck size={16} /></span>
-            <div className="leading-tight">
-              <p className="text-sm font-semibold">eJPT · CNSP</p>
-              <p className="text-[11px] text-subtle">Certified</p>
-            </div>
-          </motion.div>
-
-          <motion.div
-            initial={{ opacity: 0, x: 16 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.6, delay: 0.85, ease }}
-            className="absolute -right-3 top-1/2 flex items-center gap-2 rounded-2xl border border-line/10 bg-bg/80 px-3.5 py-2.5 text-sm font-medium shadow-xl backdrop-blur-xl sm:-right-6"
-          >
-            <MapPin size={15} className="text-brand-2" /> Kerala, India
-          </motion.div>
+          <div aria-hidden className="absolute -inset-8 -z-10 rounded-[3rem] bg-gradient-to-br from-brand/20 via-transparent to-brand-2/20 blur-3xl" />
+          <ProfileTerminal />
         </motion.div>
       </div>
     </Container>

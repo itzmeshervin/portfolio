@@ -87,12 +87,6 @@ const Navbar: React.FC = () => {
           >
             {theme === 'dark' ? <Sun size={17} /> : <Moon size={17} />}
           </button>
-          <a
-            href="#contact"
-            className="hidden rounded-lg bg-fg px-4 py-2 text-sm font-medium text-bg transition-opacity hover:opacity-85 sm:inline-block"
-          >
-            Hire me
-          </a>
           <button
             onClick={() => setOpen(o => !o)}
             aria-label={open ? 'Close menu' : 'Open menu'}
@@ -126,13 +120,6 @@ const Navbar: React.FC = () => {
                 {active === l.id && <span className="h-1.5 w-1.5 rounded-full bg-brand" />}
               </a>
             ))}
-            <a
-              href="#contact"
-              onClick={() => setOpen(false)}
-              className="mt-1 block rounded-xl bg-fg px-4 py-3.5 text-center text-base font-medium text-bg"
-            >
-              Hire me
-            </a>
           </motion.div>
         )}
       </AnimatePresence>

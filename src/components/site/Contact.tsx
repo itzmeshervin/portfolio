@@ -57,7 +57,7 @@ const Contact: React.FC = () => {
         <SectionHeading
           eyebrow="Contact"
           title={<>Let's make something <span className="font-serif italic font-normal text-gradient">secure.</span></>}
-          description="Open to cybersecurity roles, VAPT engagements, SIEM consulting and research collaborations. I usually reply within 24 hours."
+          description="Have a question, a security project in mind or an idea to collaborate on? Send a message — I usually reply within 24 hours."
         />
 
         <div className="grid gap-4 lg:grid-cols-[0.8fr_1.2fr]">
@@ -92,16 +92,6 @@ const Contact: React.FC = () => {
                   <ArrowUpRight size={18} className="text-subtle transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-brand" />
                 </a>
               ))}
-            </div>
-
-            <div className="flex items-center gap-3 rounded-3xl border border-brand/20 bg-brand/[0.06] p-6">
-              <span className="relative flex h-2.5 w-2.5 shrink-0">
-                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-brand opacity-60" />
-                <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-brand" />
-              </span>
-              <p className="text-sm text-subtle">
-                <span className="font-semibold text-fg">Available</span> · Based in {PROFILE.location}
-              </p>
             </div>
           </Reveal>
 
